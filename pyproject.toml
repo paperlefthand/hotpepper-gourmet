@@ -6,8 +6,8 @@ description = "A simple Python client of Hotpepper API"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.txt"]
-authors = [{ name = "paperlefthand" }]
-maintainers = [{ name = "paperlefthand" }]
+authors = [{ name = "paperlefthand", email = "19819881+paperlefthand@users.noreply.github.com" }]
+maintainers = [{ name = "paperlefthand", email = "19819881+paperlefthand@users.noreply.github.com" }]
 keywords = ["api", "client", "hotpepper"]
 classifiers = [
   "Development Status :: 3 - Alpha",
