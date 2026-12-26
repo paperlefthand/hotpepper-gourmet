@@ -114,7 +114,7 @@ gh run watch "$(gh run list --workflow publish.yml --limit 1 --json databaseId -
 - [PyPI](https://pypi.org/p/hotpepper-gourmet) に新バージョンが出ていること
 - `uvx --refresh --from hotpepper-gourmet==X.Y.Z python -c "import pygourmet"` が成功すること
 - [GitHub Releases](https://github.com/paperlefthand/hotpepper-gourmet/releases) にリリースノートと署名ファイルが添付されていること
-- [ドキュメント](https://paperlefthand.github.io/hotpepper-gourmet/) が更新されていること
+- [ドキュメント](https://hotpepper-gourmet.miulabapp.com/) が更新されていること
 
 ### 5. リリースノートに補足を追記する
 
@@ -464,7 +464,29 @@ gh api "repos/$R/actions/policies" --jq '.policies[] | {name, enforcement}'
 
 なお, ワークフローにコミット SHA を直接書く必要はありません. ロックファイルがその役割を担うため, 「Require actions to be pinned to a full-length commit SHA」の設定も使っていません.
 
-### 10. その他 (任意)
+### 10. ドキュメントの公開先
+
+ドキュメントは <https://hotpepper-gourmet.miulabapp.com/> で公開します. 設定は次の順で行います.
+
+1. このリポジトリの Settings → Pages の Custom domain に `hotpepper-gourmet.miulabapp.com` を入力し, 保存します.
+
+2. miulabapp.com の DNS (Cloudflare) に, 次のレコードを追加します.
+
+   | Type | Name | Content | Proxy status |
+   | --- | --- | --- | --- |
+   | CNAME | `hotpepper-gourmet` | `paperlefthand.github.io` | DNS only |
+
+3. 証明書が発行されたら, Settings → Pages の Enforce HTTPS を有効にします. 選べるようになるまで, 最大 24 時間かかることがあります.
+
+4. リポジトリの Website 欄を同じ URL にします.
+
+   ```bash
+   gh repo edit "$R" --homepage https://hotpepper-gourmet.miulabapp.com/
+   ```
+
+GitHub Actions から公開しているため, [`CNAME` ファイルは不要です](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) (置いても無視されます). `docs.yml` にも, ドメインのための設定は要りません.
+
+### 11. その他 (任意)
 
 ```bash
 gh repo edit "$R" --add-topic hotpepper,api-client,python,pydantic,httpx
