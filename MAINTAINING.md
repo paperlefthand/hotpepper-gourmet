@@ -114,7 +114,7 @@ gh run watch "$(gh run list --workflow publish.yml --limit 1 --json databaseId -
 - [PyPI](https://pypi.org/p/hotpepper-gourmet) に新バージョンが出ていること
 - `uvx --refresh --from hotpepper-gourmet==X.Y.Z python -c "import pygourmet"` が成功すること
 - [GitHub Releases](https://github.com/paperlefthand/hotpepper-gourmet/releases) にリリースノートと署名ファイルが添付されていること
-- [ドキュメント](https://paperlefthand.github.io/hotpepper-gourmet/) が更新されていること
+- [ドキュメント](https://hotpepper-gourmet.miulabapp.com/) が更新されていること
 
 ### 5. リリースノートに補足を追記する
 
@@ -157,7 +157,7 @@ rm "$notes"
   ```
 
 - **PyPI 公開後に失敗した場合** (署名, Release, ドキュメント): PyPI には同じバージョンを再アップロードできません. 該当ジョブを `gh run rerun <run-id> --failed` で再実行します. ドキュメントだけなら `gh workflow run docs.yml` でも再デプロイできます.
-  - GitHub Release の公開後は, タグと添付ファイルを変更できません (「リポジトリの初期設定」の 10). Release を削除しても同じタグ名は再利用できないため, 作り直さずに次の PATCH を出します. リリースノートは公開後も編集できます.
+  - GitHub Release の公開後は, タグと添付ファイルを変更できません (「リポジトリの初期設定」の 11). Release を削除しても同じタグ名は再利用できないため, 作り直さずに次の PATCH を出します. リリースノートは公開後も編集できます.
 
 - **公開したバージョンに重大な問題があった場合**: PyPI の管理画面 (Manage → Releases → Options → Yank) で yank し, 修正版を PATCH として出します. yank すると, バージョンを固定していない利用者にはインストールされなくなります.
 
@@ -232,7 +232,7 @@ gh api repos/github/gh-actions-lock/releases/latest --jq .tag_name
 ### ワークフローの `uses:` を追加・変更したとき
 
 ```bash
-gh extension install github/gh-actions-lock --pin v0.4.1   # 初回のみ
+gh extension install github/gh-actions-lock --pin v0.5.1   # 初回のみ
 gh actions-lock            # actions.lock を更新する (@v7 のような指定は完全なタグに書き換わる)
 gh actions-lock --verify   # CI と同じ検証
 git add .github/workflows/
@@ -465,7 +465,29 @@ gh api "repos/$R/actions/policies" --jq '.policies[] | {name, enforcement}'
 
 なお, ワークフローにコミット SHA を直接書く必要はありません. ロックファイルがその役割を担うため, 「Require actions to be pinned to a full-length commit SHA」の設定も使っていません.
 
-### 10. Immutable releases
+### 10. ドキュメントの公開先
+
+ドキュメントは <https://hotpepper-gourmet.miulabapp.com/> で公開します. 設定は次の順で行います.
+
+1. このリポジトリの Settings → Pages の Custom domain に `hotpepper-gourmet.miulabapp.com` を入力し, 保存します.
+
+2. miulabapp.com の DNS (Cloudflare) に, 次のレコードを追加します.
+
+   | Type | Name | Content | Proxy status |
+   | --- | --- | --- | --- |
+   | CNAME | `hotpepper-gourmet` | `paperlefthand.github.io` | DNS only |
+
+3. 証明書が発行されたら, Settings → Pages の Enforce HTTPS を有効にします. 選べるようになるまで, 最大 24 時間かかることがあります.
+
+4. リポジトリの Website 欄を同じ URL にします.
+
+   ```bash
+   gh repo edit "$R" --homepage https://hotpepper-gourmet.miulabapp.com/
+   ```
+
+GitHub Actions から公開しているため, [`CNAME` ファイルは不要です](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) (置いても無視されます). `docs.yml` にも, ドメインのための設定は要りません.
+
+### 11. Immutable releases
 
 公開した GitHub Release のタグと添付ファイルを, 後から変更・削除できないようにします. 有効にする前に公開した Release には適用されません.
 
@@ -476,14 +498,13 @@ gh api "repos/$R/immutable-releases" --jq .enabled   # 確認
 
 公開後はファイルを添付できないため, `publish.yml` では `gh release create` に配布物と署名をまとめて渡します. `gh` は下書きを作成し, すべて添付してから公開します.
 
-### 11. その他 (任意)
+### 12. その他 (任意)
 
-トピックとドキュメントサイトの URL を設定し, 使っていない Wiki を無効にします.
+トピックを設定し, 使っていない Wiki を無効にします.
 
 ```bash
 gh repo edit "$R" \
   --add-topic hotpepper,api-client,python,pydantic,httpx \
-  --homepage https://paperlefthand.github.io/hotpepper-gourmet/ \
   --enable-wiki=false
 ```
 

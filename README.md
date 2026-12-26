@@ -11,7 +11,7 @@
 
 - 同期・非同期の両方の検索 API を提供
 - リクエストパラメータ・レスポンスを Pydantic v2 のモデルとして扱える
-- API ドキュメント: <https://paperlefthand.github.io/hotpepper-gourmet/>
+- API ドキュメント: <https://hotpepper-gourmet.miulabapp.com/>
 
 ## Install
 
