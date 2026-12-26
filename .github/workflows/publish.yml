@@ -101,26 +101,18 @@ jobs:
           inputs: >-
             ./dist/*.tar.gz
             ./dist/*.whl
-      # リリースノートは PR タイトルから自動生成し, ラベルで分類する (.github/release.yml)
+      # リリースノートは PR タイトルから自動生成し, ラベルで分類する (.github/release.yml).
+      # NOTE Immutable releases が有効なため, 公開後はファイルを添付できない. 必ず作成時に dist/ を渡すこと.
+      # gh は下書きを作成し, 配布物と署名をすべて添付してから公開する.
       - name: Create GitHub Release
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: >-
           gh release create
-          "$GITHUB_REF_NAME"
+          "$GITHUB_REF_NAME" dist/*
           --repo "$GITHUB_REPOSITORY"
           --generate-notes
           --verify-tag
-      - name: Upload artifact signatures to GitHub Release
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        # Upload to GitHub Release using the `gh` CLI.
-        # `dist/` contains the built packages, and the
-        # sigstore-produced signatures and certificates.
-        run: >-
-          gh release upload
-          "$GITHUB_REF_NAME" dist/**
-          --repo "$GITHUB_REPOSITORY"
 
   docs:
     needs: github-release
