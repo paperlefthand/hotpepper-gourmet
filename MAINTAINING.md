@@ -41,7 +41,7 @@ Issue → ブランチ → PR (タイトル = Conventional Commits)
    - 公開 API (`Api` / `Option` / `Shop` / `SearchError`) の互換性を壊す変更なら, タイトルに `!` が付いているか (`breaking-change` ラベルが付いたか) を確認します.
 3. ラベルを確認します. `feat` / `fix` / `docs` / `!` には自動でラベルが付きます. リリースノートでの分類を変えたい場合は手動で付け替えます.
    - fork からの PR にはラベルが自動で付きません (`GITHUB_TOKEN` が読み取り専用になるため). マージ前に手動で付けます.
-4. **Squash and merge** でマージします. コミットのタイトルは PR タイトル, 本文は PR の説明になります.
+4. **Squash and merge** でマージします. コミットメッセージは PR タイトルだけになります (PR の説明は入りません).
 
 外部からの PR でも `ci.yml` は実行されます (fork からの PR は初回のみ, Actions タブで実行の承認が必要な場合があります). 統合テスト用の Secret は fork からの PR には渡りません.
 
@@ -290,12 +290,12 @@ git add .github/workflows/
 
 ### 1. マージ方式
 
-Squash マージのみを許可し, PR タイトルをコミットタイトルにします.
+Squash マージのみを許可し, PR タイトルをコミットメッセージにします. PR の説明は含めません. Dependabot の PR の説明には更新先のリリースノートが引用され, その中に `[skip ci]` があると main の CI や公開のワークフローが起動しなくなるためです.
 
 ```bash
 gh api -X PATCH "repos/$R" \
   -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
-  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY \
+  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=BLANK \
   -F delete_branch_on_merge=true
 ```
 
