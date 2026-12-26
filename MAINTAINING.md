@@ -27,7 +27,7 @@ Issue → ブランチ → PR (タイトル = Conventional Commits)
 | ワークフロー | 起動条件 | 役割 |
 | --- | --- | --- |
 | `ci.yml` | main 宛ての PR / main への push / publish.yml からの呼び出し | lint・format・型チェック・3.12〜3.14 のテスト |
-| `pr-title.yml` | PR の作成・編集 | PR タイトルの検査と種類ラベルの付与 |
+| `pr-title.yml` | PR の作成・編集 | PR タイトルの検査と種類ラベルの付与 (fork からの PR は検査のみ) |
 | `verify-lockfile.yml` | main 宛ての PR / main への push / 毎週月曜 / 手動 | `actions.lock` がワークフローと一致しているか, ロックしたコミットが参照先に実在するかの検証 |
 | `publish-dev.yml` | main への push で ci が成功した後 | TestPyPI へ開発版 (`X.Y.Z.devN`) を公開. `X.Y.Z` は最新タグの PATCH を 1 つ上げたもの, `N` はこのワークフローの実行番号 |
 | `publish.yml` | `v*` タグの push | PyPI 公開, 署名, GitHub Release, ドキュメント更新 |
@@ -40,6 +40,7 @@ Issue → ブランチ → PR (タイトル = Conventional Commits)
 2. PR タイトルが変更内容を正しく表しているかを確認します. 必要なら, マージ前にメンテナーがタイトルを直接編集します (編集すると `pr-title` が再実行されます).
    - 公開 API (`Api` / `Option` / `Shop` / `SearchError`) の互換性を壊す変更なら, タイトルに `!` が付いているか (`breaking-change` ラベルが付いたか) を確認します.
 3. ラベルを確認します. `feat` / `fix` / `docs` / `!` には自動でラベルが付きます. リリースノートでの分類を変えたい場合は手動で付け替えます.
+   - fork からの PR にはラベルが自動で付きません (`GITHUB_TOKEN` が読み取り専用になるため). マージ前に手動で付けます.
 4. **Squash and merge** でマージします. コミットのタイトルは PR タイトル, 本文は PR の説明になります.
 
 外部からの PR でも `ci.yml` は実行されます (fork からの PR は初回のみ, Actions タブで実行の承認が必要な場合があります). 統合テスト用の Secret は fork からの PR には渡りません.

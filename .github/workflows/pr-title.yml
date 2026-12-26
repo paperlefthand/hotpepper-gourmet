@@ -4,10 +4,10 @@ name: pr-title
 # Conventional Commits 形式かを検査し, 種類に応じたラベルを付与する.
 # リリースノートはこのラベルで分類される (.github/release.yml).
 #
-# NOTE fork からの PR にもラベルを付けるため pull_request_target を使う.
-# PR のコードは checkout も実行もしないこと.
+# NOTE 公開リポジトリの pull_request_target は GitHub の既定ポリシーでブロックされるため, pull_request を使う.
+# fork からの PR では GITHUB_TOKEN が読み取り専用になるため, ラベルは付けない (メンテナーが手動で付ける).
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
@@ -36,6 +36,7 @@ jobs:
           requireScope: false
 
       - name: Label by type
+        if: github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@v9.0.0
         with:
           script: |
