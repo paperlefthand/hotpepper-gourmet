@@ -114,7 +114,7 @@ gh run watch "$(gh run list --workflow publish.yml --limit 1 --json databaseId -
 - [PyPI](https://pypi.org/p/hotpepper-gourmet) に新バージョンが出ていること
 - `uvx --refresh --from hotpepper-gourmet==X.Y.Z python -c "import pygourmet"` が成功すること
 - [GitHub Releases](https://github.com/paperlefthand/hotpepper-gourmet/releases) にリリースノートと署名ファイルが添付されていること
-- [ドキュメント](https://paperlefthand.github.io/hotpepper-gourmet/) が更新されていること
+- [ドキュメント](https://miulabapp.com/hotpepper-gourmet/) が更新されていること
 
 ### 5. リリースノートに補足を追記する
 
@@ -464,7 +464,20 @@ gh api "repos/$R/actions/policies" --jq '.policies[] | {name, enforcement}'
 
 なお, ワークフローにコミット SHA を直接書く必要はありません. ロックファイルがその役割を担うため, 「Require actions to be pinned to a full-length commit SHA」の設定も使っていません.
 
-### 10. その他 (任意)
+### 10. ドキュメントの公開先
+
+ドキュメントは <https://miulabapp.com/hotpepper-gourmet/> で公開します. このドメインは, ユーザーサイトのリポジトリ `paperlefthand/paperlefthand.github.io` に設定したカスタムドメインです. ユーザーサイトのカスタムドメインは, 同じアカウントのプロジェクトサイトにも[既定で適用されます](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages).
+
+- このリポジトリの Settings → Pages の Custom domain は, 空のままにします. 設定すると, 上の既定より優先されます.
+- `docs.yml` に, ドメインのための設定は要りません.
+
+リポジトリの Website 欄も同じ URL にします.
+
+```bash
+gh repo edit "$R" --homepage https://miulabapp.com/hotpepper-gourmet/
+```
+
+### 11. その他 (任意)
 
 ```bash
 gh repo edit "$R" --add-topic hotpepper,api-client,python,pydantic,httpx
