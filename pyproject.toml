@@ -29,7 +29,7 @@ dependencies = ["httpx>=0.28.1", "pydantic>=2.12.5"]
 
 [project.urls]
 Changelog = "https://github.com/paperlefthand/hotpepper-gourmet/releases"
-Documentation = "https://miulabapp.com/hotpepper-gourmet/"
+Documentation = "https://hotpepper-gourmet.miulabapp.com/"
 Issues = "https://github.com/paperlefthand/hotpepper-gourmet/issues"
 Repository = "https://github.com/paperlefthand/hotpepper-gourmet"
 
