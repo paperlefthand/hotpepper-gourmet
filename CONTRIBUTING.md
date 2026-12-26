@@ -85,7 +85,7 @@ uv run pytest                 # 単体テスト
 `.github/workflows/` の `uses:` を追加・変更した場合は, [gh-actions-lock](https://github.com/github/gh-actions-lock) で `actions.lock` を更新し, 一緒にコミットしてください. 更新していないと `verify-lockfile` が失敗します.
 
 ```bash
-gh extension install github/gh-actions-lock --pin v0.4.1   # 初回のみ
+gh extension install github/gh-actions-lock --pin v0.5.1   # 初回のみ
 gh actions-lock
 ```
 
