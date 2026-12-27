@@ -12,6 +12,7 @@
 | --- | --- |
 | `tests/test_client_dummy.py` | `Api` の検索処理をモックレスポンスで検証する単体テスト |
 | `tests/test_serialization.py` | `Option` がクエリパラメータへ正しく変換されるかの検証 |
+| `tests/test_docs.py` | `pdoc` で公開するドキュメントの検証 (説明の書き漏れ, README の取り込み) |
 | `tests/test_client.py` | 本番 API に接続する統合テスト (`integration` マーカー必須) |
 | `tests/conftest.py` | `--run-integration` オプションと `client_dummy` フィクスチャ |
 | `tests/data/*.json` | API レスポンスのサンプル (実レスポンスから API キー等を除いたもの) |

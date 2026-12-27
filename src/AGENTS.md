@@ -24,14 +24,14 @@
 
 1. `option.py` にフィールドを追加する (既定値は `None`. API 側に既定値がある場合のみ明示).
 2. bool 型・リスト型は, 既存の `@field_serializer` の対象に名前を追加する. **追加漏れすると `True`/`False` やリスト表記のまま送られてしまう.**
-3. クラス docstring の `Attributes:` に, API リファレンスの日本語名と値の意味を書く.
+3. フィールドの直後に docstring を置き, API リファレンスの日本語名と値の意味を書く (6 を参照).
 4. `tests/test_serialization.py` に, クエリパラメータへの変換結果を確認するテストを追加する.
 
 ## 3. レスポンスフィールドを追加する (`Shop`)
 
 1. `shop.py` にフィールドを追加する (既定値は `None`). 入れ子なら専用モデルを定義する.
 2. 空文字列はモデルのバリデータで `None` に正規化されるので, 個別の変換は書かない.
-3. クラス docstring の `Attributes:` に追記する.
+3. フィールドの直後に docstring を置く (6 を参照).
 4. `tests/data/` のサンプル JSON に該当フィールドが無ければ追加し, パースを確認するテストを書く.
 
 ## 4. 同期/非同期の対称性
@@ -60,3 +60,14 @@ def search(self, option: Option) -> list[Shop]:
         SearchError: APIリクエストまたはレスポンスの処理中にエラーが発生した場合。
     """
 ```
+
+- フィールドや属性の説明は, `Attributes:` にまとめず, 定義の直後に docstring で書きます. `pdoc` で各項目の説明として表示され, 漏れは `tests/test_docs.py` が検出します.
+
+  ```python
+  keyword: str | None = Field(default=None)
+  """キーワード（部分一致）。"""
+  ```
+
+- 名前が `_` で始まらない内部用のメソッド (pydantic のシリアライザなど) は, docstring に `@private` と書いてドキュメントに出さないようにします.
+
+- トップページは `__init__.py` の docstring です. 本文は README.md の一部を取り込んでいるため, 見出しなどを変えるときは `.. include::` の範囲も確認します.

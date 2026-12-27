@@ -29,49 +29,30 @@ class _SearchResponse(TypedDict):
 
 
 class Api:
-    """ホットペッパーグルメ検索APIクライアント。
+    """ホットペッパーグルメ検索APIのクライアント。
 
-    ホットペッパーグルメ検索APIへのリクエストを管理し、レスポンスを店舗データのリストとして返します。
+    同期版の `search` と非同期版の `search_async` があり、同じ条件に対して同じ結果と例外を返します。
 
     Examples:
-        同期クライアントの使用例:
         ```python
-        from pygourmet.client import Api
-        from pygourmet.option import Option
+        from pygourmet import Api, Option
 
-        client = Api(keyid="YOUR_API_KEY")
-        option = Option(keyword="居酒屋")
-        shops = client.search(option)
-        for shop in shops:
+        api = Api(keyid="YOUR_API_KEY")
+        for shop in api.search(Option(keyword="居酒屋")):
             print(shop.name)
-        ```
-
-        非同期クライアントの使用例:
-        ```python
-        import asyncio
-        from pygourmet.client import Api
-        from pygourmet.option import Option
-
-        async def main():
-            client = Api(keyid="YOUR_API_KEY")
-            option = Option(keyword="寿司")
-            shops = await client.search_async(option)
-            for shop in shops:
-                print(shop.name)
-
-        asyncio.run(main())
         ```
     """
 
     def __init__(self, keyid: str) -> None:
-        """Apiクライアントを初期化します。
+        """クライアントを初期化します。
 
         Args:
-            keyid (str): ホットペッパーWebサービスから発行されたAPIキー。
+            keyid (str): [ホットペッパーWebサービス](https://webservice.recruit.co.jp/)で発行されたAPIキー。
         """
 
         self.__base_url = "https://webservice.recruit.co.jp/hotpepper/gourmet/v1/"
         self.keyid = keyid
+        """APIキー。"""
 
     def __create_query_params(self, option: Option) -> dict[str, str | int | float]:
         """Optionオブジェクトからクエリパラメータを作成します。
@@ -173,16 +154,19 @@ class Api:
         return self.__create_shop_list(resp=resp_dict)
 
     def search(self, option: Option) -> list[Shop]:
-        """レストランを同期的に検索します。
+        """お店を検索します（同期版）。
+
+        1回の呼び出しで取得できるのは最大100件（未指定時は10件）です。
+        続きを取得するには、`Option.start` をずらして繰り返し呼び出します。
 
         Args:
-            option (Option): 検索条件を指定するオプション。
+            option (Option): 検索条件。
 
         Returns:
-            list[Shop]: 検索条件に合致した店舗データのリスト。
+            list[Shop]: 条件に合うお店のリスト。見つからない場合は空のリスト。
 
         Raises:
-            SearchError: APIリクエストまたはレスポンスの処理中にエラーが発生した場合。
+            SearchError: 通信に失敗した場合、またはAPIがエラーを返した場合など。
         """
 
         params = self.__create_query_params(option=option)
@@ -196,16 +180,19 @@ class Api:
         return self.__parse_response(resp=resp)
 
     async def search_async(self, option: Option) -> list[Shop]:
-        """レストランを非同期的に検索します。
+        """お店を検索します（非同期版）。
+
+        1回の呼び出しで取得できるのは最大100件（未指定時は10件）です。
+        続きを取得するには、`Option.start` をずらして繰り返し呼び出します。
 
         Args:
-            option (Option): 検索条件を指定するオプション。
+            option (Option): 検索条件。
 
         Returns:
-            list[Shop]: 検索条件に合致した店舗データのリスト。
+            list[Shop]: 条件に合うお店のリスト。見つからない場合は空のリスト。
 
         Raises:
-            SearchError: APIリクエストまたはレスポンスの処理中にエラーが発生した場合。
+            SearchError: 通信に失敗した場合、またはAPIがエラーを返した場合など。
         """
 
         params = self.__create_query_params(option=option)

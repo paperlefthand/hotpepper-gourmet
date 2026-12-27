@@ -22,7 +22,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --group doc
       - name: Build documentation
-        run: uv run pdoc src/pygourmet -o docs_out/
+        # -d google: docstring の Args / Returns などを整形する
+        # pygourmet.shop: __init__.py の __all__ にない, Shop の入れ子モデル (Genre など) のページを出力する
+        run: uv run pdoc -d google pygourmet pygourmet.shop -o docs_out/
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: docs_out/
