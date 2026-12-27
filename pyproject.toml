@@ -25,7 +25,11 @@ classifiers = [
 
 requires-python = ">=3.12"
 
-dependencies = ["httpx>=0.28.1", "pydantic>=2.12.5"]
+dependencies = [
+  "annotated-types>=0.6.0",
+  "httpx>=0.28.1",
+  "pydantic>=2.12.5",
+]
 
 [project.urls]
 Changelog = "https://github.com/paperlefthand/hotpepper-gourmet/releases"
