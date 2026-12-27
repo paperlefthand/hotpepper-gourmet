@@ -6,15 +6,17 @@
 
 from typing import Annotated
 
+from annotated_types import MaxLen
 from pydantic import BaseModel, Field, field_serializer
 
 # NOTE 複数指定できるパラメータ. API は上限を超えた分を黙って無視するため, list で渡されたときは
 # 上限を検証して早めにエラーにする. カンマ区切りの文字列はそのまま送り, 検証しない.
+# Field(max_length=...) だと pdoc で FieldInfo(...) と長く表示されるため, MaxLen を使う.
 _Codes = str | list[str] | None
-_Codes2 = str | Annotated[list[str], Field(max_length=2)] | None
-_Codes3 = str | Annotated[list[str], Field(max_length=3)] | None
-_Codes5 = str | Annotated[list[str], Field(max_length=5)] | None
-_Codes20 = str | Annotated[list[str], Field(max_length=20)] | None
+_Codes2 = str | Annotated[list[str], MaxLen(2)] | None
+_Codes3 = str | Annotated[list[str], MaxLen(3)] | None
+_Codes5 = str | Annotated[list[str], MaxLen(5)] | None
+_Codes20 = str | Annotated[list[str], MaxLen(20)] | None
 
 
 class Option(BaseModel, frozen=True, use_attribute_docstrings=True):

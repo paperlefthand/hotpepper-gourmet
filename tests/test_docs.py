@@ -42,3 +42,5 @@ def test_docs_トップページに概要と公開APIが載る(tmp_path):
     assert "CONTRIBUTING.md" not in html
     for name in ["Api", "Option", "SearchError", "Shop"]:
         assert f'<section id="{name}">' in html
+    # 個数に上限がある項目の型に, pydantic の内部表現が出ない
+    assert "FieldInfo(" not in html
