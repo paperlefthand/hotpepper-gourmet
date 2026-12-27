@@ -35,7 +35,7 @@ Python 3.12, 3.13, 3.14 をサポートしています.
 
 ```python
 >>> from pygourmet import Api, Option
->>> api = Api(keyid=YOUR_KEYID)
+>>> api = Api(keyid="YOUR_KEYID")
 >>> option = Option(lat=35.170915, lng=136.8793482, keyword="ラーメン", range=4, count=3)
 >>> shops = api.search(option)
 >>> len(shops)
@@ -53,7 +53,7 @@ from pygourmet import Api, Option
 
 
 async def main() -> None:
-    api = Api(keyid=YOUR_KEYID)
+    api = Api(keyid="YOUR_KEYID")
     option = Option(keyword="寿司", count=3)
     shops = await api.search_async(option)
     print(len(shops))
@@ -62,7 +62,21 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-エラー時は `pygourmet.SearchError` が送出されます.
+指定できる検索条件は `Option`, 取得できる項目は `Shop` のドキュメントを参照してください.
+
+### エラー処理
+
+検索に失敗すると `SearchError` が送出されます.
+
+```python
+from pygourmet import Api, Option, SearchError
+
+api = Api(keyid="YOUR_KEYID")
+try:
+    shops = api.search(Option(keyword="寿司"))
+except SearchError as e:
+    print(e.message)
+```
 
 ## コントリビューション
 

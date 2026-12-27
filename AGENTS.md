@@ -37,7 +37,7 @@
 | Markdown の lint・整形 | `uv run rumdl check --fix .` |
 | TOML の整形・lint | `uv run tombi format && uv run tombi lint` |
 | コミット前チェック | `uv run prek run --all-files` |
-| API ドキュメント生成 | `uv run pdoc src/pygourmet` |
+| API ドキュメント生成 | `uv run pdoc -d google pygourmet pygourmet.shop` |
 | CI 相当の検証 | `uvx --with tox-uv tox -e lint,format,type,py3.14` |
 
 ## 作業の進め方
