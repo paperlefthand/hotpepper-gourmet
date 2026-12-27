@@ -1,9 +1,14 @@
-import pdoc
+import subprocess
+import sys
+from pathlib import Path
+
 import pdoc.doc
 import pytest
 
 import pygourmet
 import pygourmet.shop
+
+REPO_ROOT = Path(__file__).parents[1]
 
 
 def _is_public(member: pdoc.doc.Doc) -> bool:
@@ -22,7 +27,13 @@ def test_docs_公開メンバーに説明がある(module):
 
 
 def test_docs_トップページに概要と公開APIが載る(tmp_path):
-    pdoc.pdoc("pygourmet", output_directory=tmp_path)
+    # NOTE README.md は配布パッケージに含まれない. tox はパッケージをインストールしてテストするため,
+    # import 済みの pygourmet ではなく, リポジトリのソースから生成する
+    subprocess.run(
+        [sys.executable, "-m", "pdoc", "src/pygourmet", "-o", str(tmp_path)],
+        cwd=REPO_ROOT,
+        check=True,
+    )
     html = (tmp_path / "pygourmet.html").read_text(encoding="utf-8")
 
     # README.md から取り込んだ範囲. 見出しを変えたら __init__.py の include も直す
