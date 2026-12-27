@@ -409,10 +409,11 @@ class Shop(BaseModel, frozen=True):
         if (self.lat is None) or (self.lng is None):
             return sys.maxsize
         else:
-            km = 6371 * math.acos(
-                math.sin(math.radians(lat)) * math.sin(math.radians(self.lat))
-                + math.cos(math.radians(lat))
-                * math.cos(math.radians(self.lat))
-                * math.cos(math.radians(lng) - math.radians(self.lng))
+            lat1, lng1 = math.radians(lat), math.radians(lng)
+            lat2, lng2 = math.radians(self.lat), math.radians(self.lng)
+            cos_angle = math.sin(lat1) * math.sin(lat2) + (
+                math.cos(lat1) * math.cos(lat2) * math.cos(lng1 - lng2)
             )
+            # NOTE 同じ地点などでは, 丸め誤差で値が [-1, 1] をわずかに超え, acos が ValueError になる
+            km = 6371 * math.acos(max(-1.0, min(1.0, cos_angle)))
             return int(1000 * km)
